@@ -1,0 +1,42 @@
+{
+  "name": "cellgraph",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-user spreadsheet calculation engine: formula compiler, incremental dependency-graph recalculation, structural edits with reference rewriting, and OT-rebased ops on PostgreSQL",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/engine",
+    "packages/server",
+    "packages/web"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "npm run build -w @cellgraph/engine && npm run build -w @cellgraph/server && npm run build -w @cellgraph/web",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:unit": "vitest run --project engine --project server-unit --project web",
+    "test:integration": "vitest run --project server-integration",
+    "migrate": "npm run migrate -w @cellgraph/server",
+    "dev:server": "npm run dev -w @cellgraph/server",
+    "dev:web": "npm run dev -w @cellgraph/web",
+    "start": "npm start -w @cellgraph/server",
+    "bench": "npm run bench -w @cellgraph/engine"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.10.0",
+    "eslint": "^10.0.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.0.0",
+    "prettier": "^3.8.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
+  }
+}
